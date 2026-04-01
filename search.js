@@ -293,4 +293,9 @@
   window.JsonSearch = {
     create,
   };
+
+  // Test-only: expose internal helpers
+  if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'test') {
+    window.JsonSearch._internals = { getAncestorPaths, stringifyValue, walkTree };
+  }
 })();

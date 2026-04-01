@@ -645,6 +645,11 @@
     }
   }
 
+  // Test-only: expose internal helpers
+  if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'test') {
+    window.JsonFmtContent = { _internals: { formatSize, countItems, isJsonContentType, looksLikeJsonPage, extractRawJson } };
+  }
+
   // Run detection
   detect();
 })();

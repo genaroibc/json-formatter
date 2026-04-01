@@ -1,0 +1,17 @@
+node_modules/
+bun.lockb
+*.tgz
+
+# Coverage output
+coverage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

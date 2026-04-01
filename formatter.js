@@ -136,4 +136,9 @@
   window.JsonFormatter = {
     buildTree,
   };
+
+  // Test-only: expose internal helpers
+  if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'test') {
+    window.JsonFormatter._internals = { buildKeyPath, buildIndexPath, getType, buildNode };
+  }
 })();

@@ -756,4 +756,9 @@
   window.JsonRenderer = {
     renderTree,
   };
+
+  // Test-only: expose internal helpers
+  if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'test') {
+    window.JsonRenderer._internals = { detectStrategy, flattenRenderOps };
+  }
 })();
