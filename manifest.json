@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "json-fmt",
+  "version": "1.0.0",
+  "description": "A lightweight JSON formatter and viewer",
+  "permissions": ["storage", "webRequest", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "formatter.js",
+        "renderer.js",
+        "search.js",
+        "clipboard.js",
+        "theme.js",
+        "content.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "json-fmt@extension"
+    }
+  }
+}

@@ -1,0 +1,450 @@
+/**
+ * styles.css — Complete stylesheet for json-fmt Chrome extension.
+ *
+ * All classes are prefixed with jf- to avoid conflicts with page styles.
+ * Theme colors are defined via CSS custom properties on #jf-root[data-theme].
+ */
+
+/* ========================================================================
+   CSS Reset on #jf-root
+   ======================================================================== */
+
+#jf-root,
+#jf-root * {
+  box-sizing: border-box;
+}
+
+#jf-root {
+  all: initial;
+  font-family:
+    "SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ========================================================================
+   Light Theme — Custom Properties
+   ======================================================================== */
+
+#jf-root[data-theme="light"] {
+  --jf-bg: #ffffff;
+  --jf-text: #333333;
+  --jf-key-color: #881391;
+  --jf-string-color: #c41a16;
+  --jf-number-color: #1c00cf;
+  --jf-boolean-color: #0d22aa;
+  --jf-null-color: #808080;
+  --jf-bracket-color: #333333;
+  --jf-url-color: #1155cc;
+  --jf-line-hover-bg: #f5f5f5;
+  --jf-toolbar-bg: #f8f8f8;
+  --jf-toolbar-border: #e0e0e0;
+  --jf-search-highlight: #fff59d;
+  --jf-search-active: #ff9800;
+  --jf-toggle-color: #999999;
+  --jf-ellipsis-color: #999999;
+  --jf-tooltip-bg: #333333;
+  --jf-tooltip-text: #ffffff;
+  --jf-scrollbar-thumb: #cccccc;
+  --jf-scrollbar-track: #f5f5f5;
+}
+
+/* ========================================================================
+   Dark Theme — Custom Properties
+   ======================================================================== */
+
+#jf-root[data-theme="dark"] {
+  --jf-bg: #1e1e1e;
+  --jf-text: #d4d4d4;
+  --jf-key-color: #c792ea;
+  --jf-string-color: #c3e88d;
+  --jf-number-color: #f78c6c;
+  --jf-boolean-color: #ff5370;
+  --jf-null-color: #546e7a;
+  --jf-bracket-color: #89ddff;
+  --jf-url-color: #82aaff;
+  --jf-line-hover-bg: #2a2a2a;
+  --jf-toolbar-bg: #252526;
+  --jf-toolbar-border: #3c3c3c;
+  --jf-search-highlight: #614a19;
+  --jf-search-active: #c67a00;
+  --jf-toggle-color: #666666;
+  --jf-ellipsis-color: #666666;
+  --jf-tooltip-bg: #f0f0f0;
+  --jf-tooltip-text: #333333;
+  --jf-scrollbar-thumb: #555555;
+  --jf-scrollbar-track: #1e1e1e;
+}
+
+/* ========================================================================
+   Toolbar
+   ======================================================================== */
+
+#jf-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--jf-toolbar-bg);
+  border-bottom: 1px solid var(--jf-toolbar-border);
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+#jf-toolbar-left,
+#jf-toolbar-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ========================================================================
+   Buttons
+   ======================================================================== */
+
+.jf-btn {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--jf-text);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.jf-btn:hover {
+  background: var(--jf-line-hover-bg);
+}
+
+.jf-btn:active {
+  opacity: 0.8;
+}
+
+.jf-btn-active {
+  background: var(--jf-line-hover-bg);
+}
+
+.jf-btn-sm {
+  padding: 2px 6px;
+  font-size: 10px;
+}
+
+/* ========================================================================
+   Meta info
+   ======================================================================== */
+
+.jf-meta {
+  font-size: 11px;
+  color: var(--jf-ellipsis-color);
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* ========================================================================
+   Search Box
+   ======================================================================== */
+
+#jf-search-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#jf-search-input {
+  all: unset;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--jf-toolbar-border);
+  border-radius: 4px;
+  background: var(--jf-bg);
+  color: var(--jf-text);
+  width: 180px;
+}
+
+#jf-search-input:focus {
+  border-color: var(--jf-url-color);
+  outline: none;
+}
+
+#jf-search-count {
+  font-size: 11px;
+  color: var(--jf-ellipsis-color);
+  white-space: nowrap;
+  min-width: 30px;
+}
+
+/* ========================================================================
+   Content Area
+   ======================================================================== */
+
+#jf-content {
+  flex: 1;
+  padding: 16px;
+  overflow: auto;
+  background: var(--jf-bg);
+  color: var(--jf-text);
+}
+
+/* ========================================================================
+   Lines
+   ======================================================================== */
+
+.jf-line {
+  white-space: nowrap;
+  padding: 0 16px;
+}
+
+.jf-line:hover {
+  background: var(--jf-line-hover-bg);
+}
+
+.jf-container {
+  cursor: pointer;
+}
+
+/* ========================================================================
+   Indentation
+   ======================================================================== */
+
+.jf-indent {
+  display: inline-block;
+  width: calc(var(--depth) * 20px);
+}
+
+/* ========================================================================
+   Collapse / Expand Toggle
+   ======================================================================== */
+
+.jf-toggle {
+  display: inline-block;
+  cursor: pointer;
+  user-select: none;
+  width: 0;
+  text-align: center;
+  line-height: 20px;
+}
+
+.jf-toggle::before {
+  content: "\25B6"; /* ▶ */
+  display: inline-block;
+  position: relative;
+  left: -16px;
+  transition: transform 0.15s;
+  color: var(--jf-toggle-color);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.jf-container:not(.jf-collapsed) > .jf-toggle::before {
+  transform: rotate(90deg);
+}
+
+.jf-collapsed > .jf-bracket {
+  display: none;
+}
+
+.jf-ellipsis {
+  margin-left: 4px;
+}
+
+.jf-ellipsis-dots,
+.jf-ellipsis-count {
+  color: var(--jf-ellipsis-color);
+  font-style: italic;
+}
+
+/* ========================================================================
+   Syntax Highlighting
+   ======================================================================== */
+
+.jf-key {
+  color: var(--jf-key-color);
+}
+
+.jf-colon {
+  color: var(--jf-text);
+}
+
+.jf-string {
+  color: var(--jf-string-color);
+}
+
+.jf-number {
+  color: var(--jf-number-color);
+}
+
+.jf-boolean {
+  color: var(--jf-boolean-color);
+}
+
+.jf-null {
+  color: var(--jf-null-color);
+}
+
+.jf-bracket {
+  color: var(--jf-bracket-color);
+}
+
+.jf-comma {
+  color: var(--jf-text);
+}
+
+/* ========================================================================
+   URLs
+   ======================================================================== */
+
+.jf-url {
+  color: var(--jf-url-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.jf-url:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* ========================================================================
+   Search Highlights
+   ======================================================================== */
+
+.jf-search-match {
+  background: var(--jf-search-highlight);
+  border-radius: 2px;
+}
+
+.jf-search-active {
+  background: var(--jf-search-active);
+  border-radius: 2px;
+}
+
+/* ========================================================================
+   Path Tooltip
+   ======================================================================== */
+
+#jf-path-tooltip {
+  position: fixed;
+  background: var(--jf-tooltip-bg);
+  color: var(--jf-tooltip-text);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 1000;
+  pointer-events: auto;
+  cursor: pointer;
+  font-family: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+#jf-path-tooltip.jf-tooltip-copied {
+  background: #4caf50;
+  color: #ffffff;
+}
+
+/* ========================================================================
+   Raw View
+   ======================================================================== */
+
+#jf-raw {
+  flex: 1;
+  padding: 16px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--jf-text);
+  background: var(--jf-bg);
+  overflow: auto;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ========================================================================
+   Error Banner
+   ======================================================================== */
+
+.jf-error {
+  background: #fee;
+  border: 1px solid #fcc;
+  color: #c00;
+  padding: 12px 16px;
+  margin: 16px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+/* Dark theme error styling */
+#jf-root[data-theme="dark"] .jf-error {
+  background: #3c1f1f;
+  border-color: #5c2f2f;
+  color: #ff6b6b;
+}
+
+/* ========================================================================
+   Scrollbar Styling (WebKit)
+   ======================================================================== */
+
+#jf-content::-webkit-scrollbar,
+#jf-raw::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+#jf-content::-webkit-scrollbar-thumb,
+#jf-raw::-webkit-scrollbar-thumb {
+  background: var(--jf-scrollbar-thumb);
+  border-radius: 5px;
+}
+
+#jf-content::-webkit-scrollbar-track,
+#jf-raw::-webkit-scrollbar-track {
+  background: var(--jf-scrollbar-track);
+}
+
+/* ========================================================================
+   Children Container (for collapse/expand)
+   ======================================================================== */
+
+.jf-children {
+  /* No special styling needed — visibility is controlled via hidden attribute */
+}
+
+/* ========================================================================
+   Loading Indicator
+   ======================================================================== */
+
+.jf-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: var(--jf-ellipsis-color);
+  font-size: 14px;
+}
+
+.jf-closing {
+  /* Closing bracket lines */
+}
