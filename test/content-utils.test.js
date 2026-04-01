@@ -153,4 +153,55 @@ describe('JsonFmtContent utilities', () => {
       expect(internals.isJsonContentType()).toBe(false);
     });
   });
+
+  // -----------------------------------------------------------------------
+  //  looksLikeJsonPage
+  // -----------------------------------------------------------------------
+  describe('looksLikeJsonPage', () => {
+    afterEach(() => {
+      document.body.innerHTML = '';
+    });
+
+    it('returns true for a single <pre> with valid JSON', () => {
+      document.body.innerHTML = '';
+      const pre = document.createElement('pre');
+      pre.textContent = '{"name": "test"}';
+      document.body.appendChild(pre);
+      expect(internals.looksLikeJsonPage()).toBe(true);
+    });
+
+    it('returns false when body has multiple children', () => {
+      document.body.innerHTML = '';
+      const pre = document.createElement('pre');
+      pre.textContent = '{"name": "test"}';
+      const div = document.createElement('div');
+      div.textContent = 'extra content';
+      document.body.appendChild(pre);
+      document.body.appendChild(div);
+      expect(internals.looksLikeJsonPage()).toBe(false);
+    });
+
+    it('returns false for a single <pre> with invalid JSON', () => {
+      document.body.innerHTML = '';
+      const pre = document.createElement('pre');
+      pre.textContent = 'not json at all';
+      document.body.appendChild(pre);
+      expect(internals.looksLikeJsonPage()).toBe(false);
+    });
+
+    it('returns false for a regular HTML page (no <pre>)', () => {
+      document.body.innerHTML = '<h1>Hello</h1><p>This is HTML</p>';
+      expect(internals.looksLikeJsonPage()).toBe(false);
+    });
+
+    it('returns false for HTML with a <pre> among other elements (like jsonplaceholder.typicode.com)', () => {
+      document.body.innerHTML = '<header>nav</header><main><pre>{"some":"json"}</pre></main><footer>foot</footer>';
+      expect(internals.looksLikeJsonPage()).toBe(false);
+    });
+
+    it('returns false for empty body', () => {
+      document.body.innerHTML = '';
+      expect(internals.looksLikeJsonPage()).toBe(false);
+    });
+  });
 });

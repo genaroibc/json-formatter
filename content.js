@@ -609,7 +609,12 @@
   chrome.runtime.onMessage.addListener((message) => {
     if (message.type === 'json-detected' && !activated) {
       const rawJson = extractRawJson();
-      activate(rawJson);
+      try {
+        JSON.parse(rawJson);
+        activate(rawJson);
+      } catch (e) {
+        // Content-Type said JSON but content isn't parseable — skip
+      }
     }
   });
 
@@ -632,12 +637,18 @@
     }
 
     // Layer 3: Poll the background script (it may have detected JSON via headers)
+    // Only trust the signal if the content is actually parseable JSON
     try {
       chrome.runtime.sendMessage({ type: 'is-json?' }, (response) => {
         if (chrome.runtime.lastError) return; // Extension context invalidated
         if (response && response.isJson && !activated) {
           const rawJson = extractRawJson();
-          activate(rawJson);
+          try {
+            JSON.parse(rawJson);
+            activate(rawJson);
+          } catch (e) {
+            // Background thought it was JSON but content isn't parseable — skip
+          }
         }
       });
     } catch (e) {
